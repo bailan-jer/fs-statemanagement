@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import anecdoteService from "./services/anecdotes"
 
 const anecdotesAtStart = [
   'If it hurts, do it more often',
@@ -18,7 +19,7 @@ const asObject = anecdote => ({
 })
 
 const useAnecdoteStore = create((set) => ({
-  anecdotes: anecdotesAtStart.map(asObject),
+  anecdotes: [],
   filter: "",
   actions: {
     incrementVote: (anecdoteId) => set((state) => ({
@@ -30,6 +31,10 @@ const useAnecdoteStore = create((set) => ({
     setFilter: (value) => set(() => ({
       filter: value,
     })),
+    initialize: async () => {
+      const anecdotes = await anecdoteService.getAll()
+      set(() => ({ anecdotes }))
+    }
   },
 }))
 

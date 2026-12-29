@@ -1,0 +1,12 @@
+const baseUrl = "http://localhost:3001/anecdotes"
+
+const getAll = async () => {
+  const response = await fetch(baseUrl)
+  if (!response.ok) {
+    throw new Error("Error fetching all anecdotes")
+  }
+
+  return await response.json()
+}
+
+export default { getAll }
